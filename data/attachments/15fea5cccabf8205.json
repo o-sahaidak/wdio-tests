@@ -1,4 +1,0 @@
-{
-  "using": "xpath",
-  "value": ".//a[contains(., \"Privacy Policy\") and not(.//a)]"
-}
