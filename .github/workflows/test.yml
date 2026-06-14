@@ -23,8 +23,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run tests
-        run: npm test
+      - name: Build Docker image
+        run: docker build -t wdio-tests .
+
+      - name: Run tests in Docker
+        run: docker run --rm wdio-tests
         continue-on-error: true
 
       - name: Generate Allure report

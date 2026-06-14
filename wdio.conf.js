@@ -1,8 +1,19 @@
+const environments = {
+  dev: "https://telnyx.com",
+  staging: "https://telnyx.com",
+  prod: "https://telnyx.com",
+};
+
+const env = process.env.TEST_ENV || "prod";
+const baseUrl = environments[env];
+
+console.log(`Running tests against: ${env} → ${baseUrl}`);
+
 exports.config = {
   runner: "local",
   specs: ["./test/specs/**/*.spec.js"],
   maxInstances: 1,
-  baseUrl: "https://telnyx.com",
+  baseUrl: baseUrl,
   waitforTimeout: 10000,
   connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
